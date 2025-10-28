@@ -1,35 +1,73 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
-      _OnboardingPage(
-        image: 'https://cdn-icons-png.flaticon.com/512/921/921347.png',
-        title: 'Share Your Skills',
-        subtitle: 'Teach others what you know and grow your network.',
-      ),
-      _OnboardingPage(
-        image: 'https://cdn-icons-png.flaticon.com/512/4202/4202843.png',
-        title: 'Learn from Others',
-        subtitle: 'Find people eager to teach you new skills.',
-      ),
-      _OnboardingPage(
-        image: 'https://cdn-icons-png.flaticon.com/512/1027/1027129.png',
-        title: 'Build a Community',
-        subtitle: 'Connect, collaborate, and exchange knowledge.',
-      ),
-    ];
-
     return Scaffold(
-      body: PageView.builder(
-        itemCount: pages.length,
-        itemBuilder: (_, i) => pages[i],
+      backgroundColor: Color(0xFFFFCE32),
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Center(
+            child: Container(
+              height: 260,
+              width: 253,
+              child: Image.asset(
+                'assets/images/EMOTICONS SKILLS SWAP.png',
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          Text(
+            'Lets Get \n Started!',
+            style: GoogleFonts.poppins(
+              fontSize: 64,
+              fontWeight: FontWeight.bold,
+              color: Color.fromARGB(255, 8, 8, 8),
+            ),
+          ),
+          SizedBox(height: 24),
+          Text(
+            'Discover and exchange skills with others!',
+            textAlign: TextAlign.center,
+            style: GoogleFonts.poppins(
+              fontSize: 20,
+              color: Color.fromARGB(255, 0, 0, 0),
+            ),
+          ),
+          SizedBox(height: 18),
+          GestureDetector(
+            onTap: () => context.push('/signup'),
+            child: Container(
+              alignment: Alignment.center,
+              height: 58,
+              width: 345,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: Colors.grey,
+              ),
+              child: (Text(
+                'Join now',
+                style: GoogleFonts.poppins(
+                  fontSize: 18,
+                  color: Colors.white,
+                ),
+              )),
+            ),
+          ),
+        ],
       ),
-      bottomNavigationBar: Padding(
+    );
+  }
+}
+
+
+/*
+bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(16),
         child: FilledButton(
           onPressed: () => context.push('/signup'),
@@ -42,44 +80,4 @@ class OnboardingScreen extends StatelessWidget {
             style: TextStyle(fontSize: 18, color: Colors.white),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _OnboardingPage extends StatelessWidget {
-  final String image;
-  final String title;
-  final String subtitle;
-
-  const _OnboardingPage({
-    required this.image,
-    required this.title,
-    required this.subtitle,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.network(image, height: 220),
-            const SizedBox(height: 40),
-            Text(title, style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: 12),
-            Text(
-              subtitle,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Colors.grey[700],
-                  ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+      ),*/
